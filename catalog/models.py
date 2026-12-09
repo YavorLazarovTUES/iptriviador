@@ -22,3 +22,12 @@ class CatalogEntry(models.Model):
 class PublishedCatalog(models.Model):
     # The migration creates the singleton row with pk=1. Readers follow this pointer.
     version = models.ForeignKey(CatalogVersion, on_delete=models.PROTECT)
+
+
+class RefreshJob(models.Model):
+    STATUSES = ["pending", "running", "succeeded", "failed"]
+
+    scenario = models.CharField(max_length=20, default="success")
+    status = models.CharField(max_length=10, choices=[(s, s) for s in STATUSES], default="pending")
+    error = models.TextField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
